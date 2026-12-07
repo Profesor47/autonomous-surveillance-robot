@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Autonomous Surveillance Robot</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <!-- ── Header ────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-left">
+      <span class="logo">&#128247;</span>
+      <div>
+        <h1>Surveillance Robot</h1>
+        <p class="subtitle">AI-Powered Intruder Detection &amp; Tracking</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="status-badge" class="badge badge-ok">SYSTEM OK</span>
+      <span id="uptime">00:00:00</span>
+    </div>
+  </header>
+
+  <!-- ── Main grid ─────────────────────────────────────────────────────── -->
+  <main>
+
+    <!-- Live feed -->
+    <section class="card feed-card">
+      <h2>Live Feed</h2>
+      <div class="feed-wrapper">
+        <img id="live-feed" src="/video_feed" alt="Live camera feed"/>
+        <div id="intruder-overlay" class="intruder-overlay hidden">
+          &#9888; INTRUDER DETECTED
+        </div>
+      </div>
+      <div class="feed-footer">
+        <span id="fps-badge">-- fps</span>
+        <a href="/api/snapshot" target="_blank" class="btn btn-sm">&#128247; Snapshot</a>
+      </div>
+    </section>
+
+    <!-- Right panel -->
+    <div class="right-panel">
+
+      <!-- System status -->
+      <section class="card">
+        <h2>System Status</h2>
+        <table class="status-table">
+          <tbody>
+            <tr><td>Mode</td>
+                <td><span id="s-mode" class="badge badge-auto">AUTO</span></td></tr>
+            <tr><td>Intruder</td>
+                <td><span id="s-intruder" class="badge badge-ok">NONE</span></td></tr>
+            <tr><td>Confidence</td>
+                <td><span id="s-conf">--</span></td></tr>
+            <tr><td>Tracking</td>
+                <td><span id="s-track" class="badge badge-ok">OFF</span></td></tr>
+            <tr><td>Direction</td>
+                <td><span id="s-dir">STOP</span></td></tr>
+            <tr><td>Obstacle</td>
+                <td><span id="s-dist">-- cm</span></td></tr>
+            <tr><td>Classifier</td>
+                <td><span id="s-clf" class="badge badge-warn">NOT LOADED</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Confidence bar -->
+      <section class="card">
+        <h2>Intruder Confidence</h2>
+        <div class="progress-bar-bg">
+          <div id="conf-bar" class="progress-bar" style="width:0%"></div>
+        </div>
+        <p id="conf-label" style="text-align:center;margin-top:4px;">0.0%</p>
+      </section>
+
+      <!-- Mode toggle -->
+      <section class="card">
+        <h2>Control Mode</h2>
+        <div class="mode-btns">
+          <button id="btn-auto"   class="btn btn-active"   onclick="setMode('auto')">&#129302; Auto</button>
+          <button id="btn-manual" class="btn btn-inactive" onclick="setMode('manual')">&#128075; Manual</button>
+        </div>
+      </section>
+
+      <!-- Manual D-pad -->
+      <section class="card" id="manual-panel">
+        <h2>Manual Control</h2>
+        <div class="dpad">
+          <button class="dpad-btn dpad-up"    onclick="sendCmd('forward')" title="Forward (W)">&#9650;</button>
+          <button class="dpad-btn dpad-left"  onclick="sendCmd('left')"    title="Left (A)">&#9668;</button>
+          <button class="dpad-btn dpad-stop"  onclick="sendCmd('stop')"    title="Stop (S)">&#9632;</button>
+          <button class="dpad-btn dpad-right" onclick="sendCmd('right')"   title="Right (D)">&#9658;</button>
+          <button class="dpad-btn dpad-down"  onclick="sendCmd('backward')" title="Backward (X)">&#9660;</button>
+        </div>
+        <p class="hint">Keyboard: W A S D X &nbsp;|&nbsp; Space = Stop</p>
+      </section>
+
+    </div><!-- end right-panel -->
+  </main>
+
+  <!-- ── Alert toast ────────────────────────────────────────────────────── -->
+  <div id="alert-toast" class="alert-toast hidden">
+    <strong>&#9888; INTRUDER ALERT!</strong> Email notification sent.
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────────────────────────── -->
+  <footer>
+    AI for Robotics — M.Tech Project &nbsp;|&nbsp; Autonomous Surveillance Robot
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

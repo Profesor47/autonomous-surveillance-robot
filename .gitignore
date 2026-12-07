@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+snapshots/
+*.pt
+*.pth
+data/intruder/*
+data/non_intruder/*
+!data/**/.gitkeep
+.DS_Store
+.idea/
+.vscode/
